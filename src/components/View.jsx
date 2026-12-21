@@ -1,0 +1,13 @@
+import Widget from "./widget/Widget";
+import Dashboard from "./dashboard/Dashboard";
+import Statistics from "./statistics/Statistics";
+
+export default function View({ selectedTab }) {
+  return (
+    <div className="view">
+      {selectedTab === "widget" && <Widget />}
+      {selectedTab === "dashboard" && <Dashboard />}
+      {selectedTab === "statistics" && <Statistics />}
+    </div>
+  );
+}

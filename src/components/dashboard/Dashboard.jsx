@@ -1,12 +1,11 @@
 import { useState } from "react";
-import GroupForm from "./dashboard/groups/GroupForm";
-import ActionPicker from "./dashboard/actions/ActionPicker";
-import GroupList from "./dashboard/groups/GroupList";
-import ActionList from "./dashboard/actions/ActionList";
+import GroupForm from "../dashboard/groups/GroupForm";
+import ActionPicker from "../dashboard/actions/ActionPicker";
+import GroupList from "../dashboard/groups/GroupList";
+import ActionList from "../dashboard/actions/ActionList";
+import "../../App.css";
 
-import "../App.css";
-
-function App() {
+export default function Dashboard() {
   const [groups, setGroups] = useState([]);
   const [actions, setActions] = useState([]);
 
@@ -22,7 +21,7 @@ function App() {
     setGroups((groups) => groups.filter((group) => group.id !== id));
   }
 
-  console.log(actions);
+  //   console.log(actions);
 
   return (
     <>
@@ -34,5 +33,3 @@ function App() {
     </>
   );
 }
-
-export default App;
