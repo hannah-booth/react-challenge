@@ -1,13 +1,20 @@
 import NavigationTab from "./NavigationTab";
 
-export default function NavigationBar({ setSelectedTab }) {
+export default function NavigationBar({ selectedTab, setSelectedTab }) {
   const names = ["widget", "dashboard", "statistics"];
 
   return (
-    <ul>
-      {names.map((name) => (
-        <NavigationTab name={name} key={name} setSelectedTab={setSelectedTab} />
-      ))}
-    </ul>
+    <nav>
+      <ul>
+        {names.map((name) => (
+          <NavigationTab
+            name={name}
+            key={name}
+            selectedTab={selectedTab}
+            setSelectedTab={setSelectedTab}
+          />
+        ))}
+      </ul>
+    </nav>
   );
 }

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import NavigationBar from "./components/navigation/NavigationBar";
-import View from "./components/View";
-// import Dashboard from "./components/dashboard/Dashboard";
+import MainView from "./components/MainView";
 
 import "./App.css";
 
@@ -10,9 +9,13 @@ function App() {
 
   return (
     <>
-      <NavigationBar setSelectedTab={setSelectedTab} />
-      <View selectedTab={selectedTab} />
-      {/* <Dashboard /> */}
+      <header>
+        <NavigationBar
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+        />
+      </header>
+      <MainView selectedTab={selectedTab} />
     </>
   );
 }

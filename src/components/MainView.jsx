@@ -2,12 +2,12 @@ import Widget from "./widget/Widget";
 import Dashboard from "./dashboard/Dashboard";
 import Statistics from "./statistics/Statistics";
 
-export default function View({ selectedTab }) {
+export default function MainView({ selectedTab }) {
   return (
-    <div className="view">
+    <main className="view">
       {selectedTab === "widget" && <Widget />}
       {selectedTab === "dashboard" && <Dashboard />}
       {selectedTab === "statistics" && <Statistics />}
-    </div>
+    </main>
   );
 }

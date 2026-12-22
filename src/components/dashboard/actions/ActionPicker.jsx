@@ -9,6 +9,7 @@ export default function ActionPicker({ onAddAction }) {
         data={data}
         set="native"
         onEmojiSelect={(emoji) => onAddAction(emoji)}
+        theme="light"
       />
     </>
   );
