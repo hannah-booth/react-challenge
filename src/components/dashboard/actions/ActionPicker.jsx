@@ -4,7 +4,7 @@ import Picker from "@emoji-mart/react";
 export default function ActionPicker({ onAddAction }) {
   return (
     <>
-      <h2>Add Action</h2>
+      <h2>select actions</h2>
       <Picker
         data={data}
         set="native"

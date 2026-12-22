@@ -17,13 +17,53 @@ nav ul {
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
-  padding: 0;
 }
 
 ul {
+  padding: 0;
   list-style-type: none;
+  display: flex;
+  flex-direction: row;
+}
+
+.groupUl {
+  flex-direction: column;
+  width: 60%;
+  margin: 5px;
+}
+
+.actionManager {
+  display: flex;
+  width: 100%;
+}
+
+.actionConfiguration {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
+  margin: 5px;
 }
 
 em-emoji-picker {
   height: 295px;
+}
+
+.box {
+  /* width: 100%; */
+  border: 1px solid #e9e9e9;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  --shadow-color: 0deg 0% 0%;
+  --shadow:
+    0.3px 0.5px 2.7px hsl(var(--shadow-color) / 0.14),
+    0.4px 0.8px 1px -3.2px hsl(var(--shadow-color) / 0.14),
+    1px 2px 2.5px -4.5px hsl(var(--shadow-color) / 0.14);
+}
+
+.groupBox {
+  min-height: 32px;
+}
+
+.configurationBox {
+  height: 100%;
 }

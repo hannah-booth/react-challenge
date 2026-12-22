@@ -1,7 +1,10 @@
 export default function ActionItem({ action }) {
+  // make action into an object
+  // actions needs to be an object before it's inserted
   return (
     <li>
-      <h3>{action.native}</h3>
+      {action.icon}
+
       {/* <button onClick={() => onDeleteGroup(group.id)}>X</button> */}
     </li>
   );

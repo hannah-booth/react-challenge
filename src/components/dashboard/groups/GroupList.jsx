@@ -1,12 +1,22 @@
-import GroupItem from "./GroupItem";
+import CoreGroupItem from "./CoreGroupItem";
+import CustomGroupItem from "./CustomGroupItem";
+import ActionList from "../actions/ActionList";
 
-export default function GroupList({ groups, onDeleteGroup }) {
+export default function GroupList({
+  groups,
+  onDeleteGroup,
+  actions,
+  handleAddAction,
+}) {
   return (
     <>
-      <h2>Groups</h2>
-      <ul>
+      {/* <h2>Groups</h2> */}
+      <ul className="groupUl">
+        <ActionList actions={actions} onAddAction={handleAddAction} />
+        <CoreGroupItem groupName="weekly" />
+        <CoreGroupItem groupName="monthly" />
         {groups.map((group) => (
-          <GroupItem group={group} onDeleteGroup={onDeleteGroup} />
+          <CustomGroupItem group={group} onDeleteGroup={onDeleteGroup} />
         ))}
       </ul>
     </>

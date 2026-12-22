@@ -4,7 +4,7 @@ import Statistics from "./statistics/Statistics";
 
 export default function MainView({ selectedTab }) {
   return (
-    <main className="view">
+    <main>
       {selectedTab === "widget" && <Widget />}
       {selectedTab === "dashboard" && <Dashboard />}
       {selectedTab === "statistics" && <Statistics />}

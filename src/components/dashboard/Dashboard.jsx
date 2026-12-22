@@ -1,34 +1,48 @@
 import { useState } from "react";
-import GroupForm from "../dashboard/groups/GroupForm";
+// import GroupForm from "../dashboard/groups/GroupForm";
 import ActionPicker from "../dashboard/actions/ActionPicker";
-import GroupList from "../dashboard/groups/GroupList";
-import ActionList from "../dashboard/actions/ActionList";
 import "../../App.css";
+import ActionManager from "./actions/ActionManager";
 
 export default function Dashboard() {
   const [groups, setGroups] = useState([]);
   const [actions, setActions] = useState([]);
 
-  function handleAddGroup(group) {
-    setGroups((groups) => [...groups, group]);
-  }
+  // function handleAddGroup(group) {
+  //   setGroups((groups) => [...groups, group]);
+  // }
 
   function handleAddAction(action) {
-    setActions((actions) => [...actions, action]);
+    console.log(action);
+    const newAction = {
+      icon: action.native,
+      id: action.id,
+      name: action.name,
+      group: "selected actions",
+      frequency: undefined,
+    };
+    // send newAction to Express API
+    setActions((actions) => [...actions, newAction]);
   }
 
   function handleDeleteGroup(id) {
     setGroups((groups) => groups.filter((group) => group.id !== id));
   }
-
-  //   console.log(actions);
-
+  //   groups,
+  // handleDeleteGroup,
+  // actions,
+  // handleAddAction,
   return (
     <>
-      <GroupForm onAddGroup={handleAddGroup} />
+      {/* <GroupForm onAddGroup={handleAddGroup} /> */}
       <ActionPicker onAddAction={handleAddAction} />
-      <GroupList groups={groups} onDeleteGroup={handleDeleteGroup} />
-      <ActionList actions={actions} onAddAction={handleAddAction} />
+      <ActionManager
+        groups={groups}
+        onDeleteGroup={handleDeleteGroup}
+        actions={actions}
+        onAddAction={handleAddAction}
+        className="actionManager"
+      />
     </>
   );
 }
