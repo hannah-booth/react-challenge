@@ -23,3 +23,7 @@ nav ul {
 ul {
   list-style-type: none;
 }
+
+em-emoji-picker {
+  height: 295px;
+}

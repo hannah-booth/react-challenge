@@ -25,7 +25,6 @@ export default function Dashboard() {
 
   return (
     <>
-      <h1>Dashboard</h1>
       <GroupForm onAddGroup={handleAddGroup} />
       <ActionPicker onAddAction={handleAddAction} />
       <GroupList groups={groups} onDeleteGroup={handleDeleteGroup} />

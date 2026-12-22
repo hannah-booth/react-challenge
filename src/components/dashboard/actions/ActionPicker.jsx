@@ -10,6 +10,7 @@ export default function ActionPicker({ onAddAction }) {
         set="native"
         onEmojiSelect={(emoji) => onAddAction(emoji)}
         theme="light"
+        previewPosition="none"
       />
     </>
   );
