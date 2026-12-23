@@ -26,6 +26,18 @@ ul {
   flex-direction: row;
 }
 
+form {
+  display: flex;
+  flex-direction: column;
+  margin: 5px;
+}
+
+fieldset {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+}
+
 .groupUl {
   flex-direction: column;
   width: 60%;
@@ -62,6 +74,7 @@ em-emoji-picker {
 
 .groupBox {
   min-height: 32px;
+  flex-wrap: wrap;
 }
 
 .configurationBox {

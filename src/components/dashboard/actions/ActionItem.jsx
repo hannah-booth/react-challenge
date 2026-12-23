@@ -1,11 +1,10 @@
-export default function ActionItem({ action }) {
-  // make action into an object
-  // actions needs to be an object before it's inserted
+export default function ActionItem({ action, setConfiguredActionId }) {
   return (
-    <li>
+    <li
+      onClick={() => setConfiguredActionId(action.id)}
+      style={{ fontSize: "24px" }}
+    >
       {action.icon}
-
-      {/* <button onClick={() => onDeleteGroup(group.id)}>X</button> */}
     </li>
   );
 }

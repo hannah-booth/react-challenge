@@ -1,21 +1,30 @@
-import GroupList from "../groups/GroupList";
-import ActionConfiguration from "./ActionConfiguration";
+import { useState } from "react";
+import ActionLists from "../groups/ActionLists";
+import ActionConfiguration from "./configuration/ActionConfiguration";
 
 export default function ActionManager({
   groups,
-  handleDeleteGroup,
+  onDeleteGroup,
   actions,
-  handleAddAction,
+  onAddAction,
+  onUpdateAction,
 }) {
+  const [configuredActionId, setConfiguredActionId] = useState(undefined);
+
   return (
     <div className="actionManager">
-      <GroupList
+      <ActionLists
         groups={groups}
-        onDeleteGroup={handleDeleteGroup}
+        onDeleteGroup={onDeleteGroup}
         actions={actions}
-        onAddAction={handleAddAction}
+        onAddAction={onAddAction}
+        setConfiguredActionId={setConfiguredActionId}
       />
-      <ActionConfiguration />
+      <ActionConfiguration
+        actions={actions}
+        configuredActionId={configuredActionId}
+        onUpdateAction={onUpdateAction}
+      />
     </div>
   );
 }

@@ -13,25 +13,32 @@ export default function Dashboard() {
   // }
 
   function handleAddAction(action) {
-    console.log(action);
     const newAction = {
       icon: action.native,
-      id: action.id,
-      name: action.name,
+      id: action.id + Date.now(),
+      name: "",
+      dateAdded: Date.now(),
       group: "selected actions",
-      frequency: undefined,
+      frequency: "once",
+      numberOfTimes: 1,
+      complete: false,
     };
     // send newAction to Express API
     setActions((actions) => [...actions, newAction]);
   }
 
+  function updateAction(id, updates) {
+    setActions((previous) =>
+      previous.map((action) =>
+        action.id === id ? { ...action, ...updates } : action,
+      ),
+    );
+  }
+
   function handleDeleteGroup(id) {
     setGroups((groups) => groups.filter((group) => group.id !== id));
   }
-  //   groups,
-  // handleDeleteGroup,
-  // actions,
-  // handleAddAction,
+
   return (
     <>
       {/* <GroupForm onAddGroup={handleAddGroup} /> */}
@@ -41,6 +48,7 @@ export default function Dashboard() {
         onDeleteGroup={handleDeleteGroup}
         actions={actions}
         onAddAction={handleAddAction}
+        onUpdateAction={updateAction}
         className="actionManager"
       />
     </>

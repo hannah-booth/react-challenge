@@ -1,3 +1,3 @@
-export default function GroupBox({ children }) {
+export default function ActionList({ children }) {
   return <ul className="box groupBox">{children}</ul>;
 }
