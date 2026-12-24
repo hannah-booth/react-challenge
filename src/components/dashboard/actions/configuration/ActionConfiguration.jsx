@@ -1,4 +1,4 @@
-import ConfigurationMenu from "./ConfigurationMenu";
+import ActionConfigurationForm from "./ActionConfigurationForm";
 
 export default function ActionConfiguration({
   actions,
@@ -12,7 +12,7 @@ export default function ActionConfiguration({
         {configuredActionId === undefined ? (
           <p>pick an action</p>
         ) : (
-          <ConfigurationMenu
+          <ActionConfigurationForm
             actions={actions}
             configuredActionId={configuredActionId}
             onUpdateAction={onUpdateAction}

@@ -1,4 +1,4 @@
-export default function ConfigurationMenu({
+export default function ActionConfigurationForm({
   actions,
   configuredActionId,
   onUpdateAction,
